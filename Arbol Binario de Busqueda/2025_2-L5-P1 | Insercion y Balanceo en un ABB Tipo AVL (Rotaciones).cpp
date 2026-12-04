@@ -94,22 +94,21 @@ NodoArbolBinarioBusqueda *insertarAVL(NodoArbolBinarioBusqueda *nodo,int clave) 
     int facBalance = factor_balance(nodo);
 
     // 3) Revisar los 4 casos
-        // Caso LL
-    if (factor_balance(nodo) > 1) {
-        nodo=rotacionDerecha(nodo);
+    // Caso LL
+    if (facBalance > 1 and clave < nodo->izq->dni) {
+        return rotacionDerecha(nodo);
     }
-        // Caso RR
-    else if (factor_balance(nodo) < -1) {
-        nodo=rotacionIzquierda(nodo);
+    // Caso RR
+    if (facBalance < -1 and clave > nodo->der->dni) {
+        return rotacionIzquierda(nodo);
     }
-        // Caso LR
-    else if (factor_balance(nodo) > 1 and clave > nodo->izq->dni) {
+    // Caso LR
+    if (facBalance > 1 and clave > nodo->izq->dni) {
         nodo->izq = rotacionIzquierda(nodo->izq);
         return rotacionDerecha(nodo);
-
     }
-        // Caso RL
-    else if (factor_balance(nodo) < -1 and clave < nodo->der->dni) {
+    // Caso RL
+    if (facBalance < -1 and clave < nodo->der->dni) {
         nodo->der = rotacionDerecha(nodo->der);
         return rotacionIzquierda(nodo);
     }
