@@ -34,18 +34,18 @@ int factor_balance(NodoArbolBinarioBusqueda *nodo) {
 }
 
 NodoArbolBinarioBusqueda *rotacionDerecha(NodoArbolBinarioBusqueda *nodoDesb_Y) {
-    NodoArbolBinarioBusqueda *nodoRaizSubArbol_X,*nodoAux_T1;
+    NodoArbolBinarioBusqueda *nodoRaizSubArbol_X, *nodoAux_T2;
 
     nodoRaizSubArbol_X = nodoDesb_Y->izq;
-    nodoAux_T1 = nodoDesb_Y->der;
+    nodoAux_T2 = nodoRaizSubArbol_X->der; 
 
-    //Rotar
-    nodoRaizSubArbol_X->der=nodoDesb_Y;
-    nodoDesb_Y->izq=nodoAux_T1;
+    // Rotar
+    nodoRaizSubArbol_X->der = nodoDesb_Y;
+    nodoDesb_Y->izq = nodoAux_T2;
 
-    //Actualizar alturas
-    nodoRaizSubArbol_X->altura=1+max(altura(nodoRaizSubArbol_X->izq),altura(nodoRaizSubArbol_X->der));
-    nodoDesb_Y->altura=1+max(altura(nodoDesb_Y->izq),altura(nodoDesb_Y->der));
+    // Actualizar alturas:
+    nodoDesb_Y->altura = 1 + max(altura(nodoDesb_Y->izq), altura(nodoDesb_Y->der));
+    nodoRaizSubArbol_X->altura = 1 + max(altura(nodoRaizSubArbol_X->izq), altura(nodoRaizSubArbol_X->der));
 
     return nodoRaizSubArbol_X;
 }
